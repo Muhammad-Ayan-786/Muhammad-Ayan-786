@@ -19,11 +19,12 @@ const CFG = {
   layers: ['FRONTEND', 'BACKEND', 'GENERATIVE AI', 'DEVOPS', 'SYSTEM DESIGN'],
   ignoreLanguages: ['HTML'], // markup from builds/course files inflates byte counts
   stack: [
-    { label: 'FRONTEND', items: ['javascript', 'typescript', 'react', 'redux', 'reactrouter', 'tailwindcss', 'gsap', 'vite', 'html5', 'css'] },
-    { label: 'BACKEND', items: ['nodedotjs', 'express', 'mongodb', 'mongoose', 'redis', 'socketdotio', 'jsonwebtokens'] },
-    { label: 'GENERATIVE AI', items: ['langchain', 'langgraph', 'modelcontextprotocol', 'rag', 'embeddings', 'pinecone', 'cohere', 'groq', 'claude'] },
-    { label: 'DEVOPS', note: 'NOW LEARNING', items: ['docker', 'githubactions', 'linux', 'nginx', 'aws', 'vercel'] },
-    { label: 'TOOLING', items: ['git', 'github', 'postman', 'npm', 'shopify', 'c', 'cplusplus'] },
+    { label: 'FRONTEND', items: ['javascript', 'typescript', 'react', 'redux', 'reactquery', 'reactrouter', 'tailwindcss', 'gsap', 'vite', 'html5', 'css'] },
+    { label: 'BACKEND', items: ['nodedotjs', 'express', 'restapi', 'auth', 'jsonwebtokens', 'socketdotio', 'validation', 'payments'] },
+    { label: 'DATABASE', items: ['mongodb', 'mongoose', 'aggregation', 'indexing', 'redis', 'caching'] },
+    { label: 'GENERATIVE AI', items: ['langchain', 'langgraph', 'langsmith', 'modelcontextprotocol', 'agentic', 'rag', 'embeddings', 'vectordb', 'pinecone', 'cohere', 'groq', 'claude'] },
+    { label: 'DEVOPS', note: 'NOW LEARNING', items: ['docker', 'dockercompose', 'nginx', 'yaml', 'aws', 'githubactions', 'cicd', 'linux', 'kubernetes'] },
+    { label: 'TOOLING', items: ['git', 'github', 'vscode', 'postman', 'vercel', 'mongocompass', 'shopify'] },
   ],
   projects: [
     {
@@ -203,16 +204,17 @@ function ago(dateStr) {
 }
 
 function about(d) {
-  const H = 520;
+  const H = 548;
   const up = daysBetween(new Date(d.createdAt), new Date());
   const KX = 392, VX = 496, top = 140, LH = 29;
   const kv = [
     ['Role', [['Full-Stack Engineer · MERN + Generative AI']]],
     ['Base', [['Johannesburg, South Africa']]],
     ['School', [['Sheryians Coding School · Cohort 3.0']]],
-    ['Track', [['Frontend, Backend, Gen AI '], ['done', C.lime], [' · TS '], ['now', C.amber], [' · DevOps '], ['next', C.violet]]],
-    ['Stack', [['React · Node · Express · MongoDB · Redis · GSAP']]],
-    ['AI', [['Embeddings · Pinecone · Cohere · Groq · RAG']]],
+    ['Track', [['Frontend · Backend · Generative AI']]],
+    ['', [['DevOps '], ['now', C.amber], ['  ·  System Design '], ['next', C.violet]]],
+    ['Stack', [['React · Node · Express · MongoDB · Redis · Docker']]],
+    ['AI', [['LangChain · LangGraph · Agentic AI · RAG · MCP']]],
     ['Uptime', [[`${up} days on GitHub · ${d.commits.toLocaleString('en-US')} commits`]]],
     ['Repos', [[`${d.publicRepos} public · ${d.contribTotal} contributions / 12 mo`]]],
     ['Latest', [[`pushed to `], [d.lastPush.repo, C.bone, true], [` · ${ago(d.lastPush.date)}`]]],
@@ -222,7 +224,7 @@ function about(d) {
     const spans = parts.map(([t, col, bold]) => `<tspan fill="${col || 'rgba(241,236,226,.82)'}"${bold ? ` font-family="${F['mono-bold']}"` : ''}>${esc(t)}</tspan>`).join('');
     return `<g class="ln" style="animation-delay:${(0.25 + i * 0.09).toFixed(2)}s">
 <text x="${KX}" y="${y}" font-family="${F['mono-bold']}" font-size="14" fill="${C.ember}">${esc(k)}</text>
-<text x="${KX + measure(k, 'mono-bold', 14) + 8}" y="${y}" font-family="${F.mono}" font-size="14" fill="${C.faint}">${'.'.repeat(Math.floor((VX - 10 - KX - measure(k, 'mono-bold', 14) - 8) / measure('.', 'mono', 14)))}</text>
+${k ? `<text x="${KX + measure(k, 'mono-bold', 14) + 8}" y="${y}" font-family="${F.mono}" font-size="14" fill="${C.faint}">${'.'.repeat(Math.floor((VX - 10 - KX - measure(k, 'mono-bold', 14) - 8) / measure('.', 'mono', 14)))}</text>` : ''}
 <text x="${VX}" y="${y}" font-family="${F.mono}" font-size="14" xml:space="preserve">${spans}</text></g>`;
   }).join('\n');
   const swY = top + 52 + kv.length * LH + 6;
@@ -237,7 +239,7 @@ function about(d) {
 .cur{animation:blink 1.1s steps(1) infinite}
 .fl{animation:float 6s ease-in-out infinite}
 .sp{animation:spin 40s linear infinite;transform-box:fill-box;transform-origin:center}`;
-  const tile = { x: 40, y: 96, w: 314, h: 384 };
+  const tile = { x: 40, y: 96, w: 314, h: 412 };
   const body = `
 <defs>
   <radialGradient id="tg" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".75"/><stop offset=".6" stop-color="${C.violetDeep}" stop-opacity=".12"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
