@@ -38,7 +38,7 @@ text{font-kerning:normal}
 <text x="40" y="210" font-family="D" font-size="62" letter-spacing="-1" fill="#ff4a1c">476</text>
 <text x="40" y="234" font-family="M" font-size="10.5" letter-spacing="1.8" fill="rgba(241,236,226,0.56)">CONTRIBUTIONS</text></g>
 <g class="st" style="animation-delay:0.18s">
-<text x="224" y="210" font-family="D" font-size="62" letter-spacing="-1" fill="#f1ece2">556</text>
+<text x="224" y="210" font-family="D" font-size="62" letter-spacing="-1" fill="#f1ece2">560</text>
 <text x="224" y="234" font-family="M" font-size="10.5" letter-spacing="1.8" fill="rgba(241,236,226,0.56)">TOTAL COMMITS</text></g>
 <line x1="206" y1="160" x2="206" y2="238" stroke="rgba(241,236,226,0.10)"/><g class="st" style="animation-delay:0.26s">
 <text x="408" y="210" font-family="D" font-size="62" letter-spacing="-1" fill="#f1ece2">157</text>
