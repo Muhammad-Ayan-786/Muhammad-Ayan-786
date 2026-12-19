@@ -19,10 +19,11 @@ const CFG = {
   layers: ['FRONTEND', 'BACKEND', 'GENERATIVE AI', 'DEVOPS', 'SYSTEM DESIGN'],
   ignoreLanguages: ['HTML'], // markup from builds/course files inflates byte counts
   stack: [
-    { label: 'FRONTEND', items: ['javascript', 'typescript', 'react', 'redux', 'reactrouter', 'tailwindcss', 'gsap', 'threedotjs', 'vite', 'html5', 'css'] },
+    { label: 'FRONTEND', items: ['javascript', 'typescript', 'react', 'redux', 'reactrouter', 'tailwindcss', 'gsap', 'vite', 'html5', 'css'] },
     { label: 'BACKEND', items: ['nodedotjs', 'express', 'mongodb', 'mongoose', 'redis', 'socketdotio', 'jsonwebtokens'] },
-    { label: 'GENERATIVE AI', items: [{ t: 'Embeddings', c: C.violet }, { t: 'Pinecone', c: '#1c17ff' }, { t: 'Cohere', c: '#d18ee2' }, { t: 'Groq', c: '#f55036' }, { t: 'RAG', c: C.lime }, 'claude'] },
-    { label: 'TOOLING', items: ['git', 'github', 'vercel', 'postman', 'shopify', 'c', 'cplusplus'] },
+    { label: 'GENERATIVE AI', items: ['langchain', 'langgraph', 'modelcontextprotocol', 'rag', 'embeddings', 'pinecone', 'cohere', 'groq', 'claude'] },
+    { label: 'DEVOPS', note: 'NOW LEARNING', items: ['docker', 'githubactions', 'linux', 'nginx', 'aws', 'vercel'] },
+    { label: 'TOOLING', items: ['git', 'github', 'postman', 'npm', 'shopify', 'c', 'cplusplus'] },
   ],
   projects: [
     {
@@ -272,27 +273,36 @@ ${lines}
   return svgDoc({ w: W, h: H, fonts: ['display', 'mono', 'mono-bold', 'serif-italic'], css, body, title: 'About Mohd Ayan' });
 }
 
-function chip(x, y, item) {
-  const h = 38;
-  let iconSvg, label, w;
-  if (typeof item === 'string') {
-    const ic = icons[item];
-    label = ic.title.replace('.js', '.js');
+let rawSeq = 0;
+function iconSvg(key, x, y, size) {
+  const ic = icons[key];
+  if (ic.path) {
     const col = luminance(ic.hex) < 0.09 ? C.bone : `#${ic.hex}`;
-    iconSvg = `<g transform="translate(${x + 13} ${y + 10}) scale(${18 / 24})"><path d="${ic.path}" fill="${col}"/></g>`;
-  } else {
-    label = item.t;
-    iconSvg = `<rect x="${x + 13}" y="${y + 10}" width="18" height="18" rx="5" fill="${item.c}"/><text x="${x + 22}" y="${y + 23.5}" text-anchor="middle" font-family="${F['body-bold']}" font-size="11" fill="${luminance(item.c.slice(1)) > 0.35 ? C.ink : C.bone}">${esc(label[0])}</text>`;
+    return `<g transform="translate(${x} ${y}) scale(${size / 24})"><path d="${ic.path}" fill="${col}"/></g>`;
   }
-  w = 13 + 18 + 9 + measure(label, 'body', 14.5) + 15;
+  const pre = `i${rawSeq++}_`;
+  let body = ic.raw.replace(/id="([^"]+)"/g, `id="${pre}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${pre}$1)`).replace(/href="#([^"]+)"/g, `href="#${pre}$1"`);
+  // recolour near-black fills so dark logos stay visible on the ink background
+  body = body.replace(/(fill|stroke)="(#[0-9a-fA-F]{3,6})"/g, (m, attr, hex) => {
+    let h = hex.slice(1); if (h.length === 3) h = [...h].map((c) => c + c).join('');
+    return luminance(h) < 0.03 ? `${attr}="${C.bone}"` : m;
+  });
+  return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${ic.vb}" preserveAspectRatio="xMidYMid meet">${body}</svg>`;
+}
+
+function chip(x, y, key) {
+  const h = 38;
+  const label = icons[key].title;
+  const w = 13 + 18 + 9 + measure(label, 'body', 14.5) + 15;
   return {
     w,
-    svg: `<g class="ch"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${C.ink2}" stroke="${C.line}"/>${iconSvg}<text x="${x + 40}" y="${y + 24}" font-family="${F.body}" font-size="14.5" fill="${C.bone}">${esc(label)}</text></g>`,
+    svg: `<g class="ch"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${C.ink2}" stroke="${C.line}"/>${iconSvg(key, x + 13, y + 10, 18)}<text x="${x + 40}" y="${y + 24}" font-family="${F.body}" font-size="14.5" fill="${C.bone}">${esc(label)}</text></g>`,
   };
 }
 
 function stack() {
   const count = CFG.stack.reduce((a, r) => a + r.items.length, 0);
+  rawSeq = 0;
   let y = 148;
   const parts = [];
   let idx = 0;
@@ -310,7 +320,7 @@ function stack() {
     const rowH = ry + rh + 20 - y;
     parts.push(`<line x1="40" y1="${y}" x2="${W - 40}" y2="${y}" stroke="${C.line}"/>
 <text x="40" y="${y + 46}" font-family="${F.title}" font-size="24" letter-spacing="0.5" fill="${C.bone}">${esc(row.label)}</text>
-<text x="40" y="${y + 68}" font-family="${F.mono}" font-size="10.5" letter-spacing="2" fill="${C.muted}">${pad2(row.items.length)} TOOLS</text>
+<text x="40" y="${y + 68}" font-family="${F.mono}" font-size="10.5" letter-spacing="2" fill="${row.note ? C.amber : C.muted}">${row.note ? esc(row.note) : `${pad2(row.items.length)} TOOLS`}</text>
 ${chips.join('\n')}`);
     y += rowH;
   }
@@ -464,31 +474,64 @@ ${sectionHead(3, 'SELECTED WORK', `THINGS I'VE<tspan font-family="${F['serif-ita
 }
 
 function footer() {
-  const H = 330;
-  const band = 'REACT / NODE / EXPRESS / MONGODB / REDIS / GSAP / THREE.JS / TYPESCRIPT / PINECONE / COHERE / GROQ / ';
-  const bw = measure(band, 'mono', 12, 3);
+  const H = 340;
+  const items = ['REACT', 'NODE.JS', 'EXPRESS', 'MONGODB', 'REDIS', 'TYPESCRIPT', 'GSAP', 'LANGCHAIN', 'LANGGRAPH', 'MCP', 'PINECONE', 'COHERE', 'GROQ', 'DOCKER'];
+  const fs = 19, gapStar = 34, by = H - 56, bh = 56;
+  let x = 0;
+  const seg = [];
+  for (const it of items) {
+    seg.push(`<text x="${x.toFixed(1)}" y="${by + 35}" font-family="${F.title}" font-size="${fs}" letter-spacing="1" fill="${C.ink}">${esc(it)}</text>`);
+    x += measure(it, 'title', fs, 1) + gapStar / 2;
+    const cx = x, cy = by + 28, r = 7;
+    seg.push(`<path d="M${cx} ${cy - r} Q${cx} ${cy} ${cx + r} ${cy} Q${cx} ${cy} ${cx} ${cy + r} Q${cx} ${cy} ${cx - r} ${cy} Q${cx} ${cy} ${cx} ${cy - r}Z" fill="${C.ink}"/>`);
+    x += gapStar / 2;
+  }
+  const segW = x;
+  const strip = `<g>${seg.join('')}</g><g transform="translate(${segW.toFixed(1)} 0)">${seg.join('')}</g><g transform="translate(${(2 * segW).toFixed(1)} 0)">${seg.join('')}</g>`;
   const css = `
-@keyframes mq{to{transform:translateX(-${bw.toFixed(1)}px)}}
+@keyframes mq{to{transform:translateX(-${segW.toFixed(1)}px)}}
 @keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,-30px)}}
 @keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,20px)}}
-.mq{animation:mq 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mq{animation:mq 34s linear infinite}
 .b1{animation:drift1 12s ease-in-out infinite}.b2{animation:drift2 10s ease-in-out infinite}`;
   const body = `
 <defs>
   <radialGradient id="gv"><stop offset="0" stop-color="${C.violetDeep}" stop-opacity=".85"/><stop offset="1" stop-color="${C.violetDeep}" stop-opacity="0"/></radialGradient>
   <radialGradient id="ge"><stop offset="0" stop-color="${C.ember}" stop-opacity=".7"/><stop offset="1" stop-color="${C.ember}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fadeE" x1="0" x2="1"><stop offset="0" stop-color="${C.ember}"/><stop offset=".06" stop-color="${C.ember}" stop-opacity="0"/><stop offset=".94" stop-color="${C.ember}" stop-opacity="0"/><stop offset="1" stop-color="${C.ember}"/></linearGradient>
 </defs>
-<circle class="b1" cx="180" cy="300" r="260" fill="url(#gv)"/>
-<circle class="b2" cx="900" cy="80" r="200" fill="url(#ge)"/>
-<rect width="${W}" height="44" fill="${C.ember}"/>
-<g class="mq"><text x="0" y="27" font-family="${F['mono-bold']}" font-size="12" letter-spacing="3" fill="${C.ink}" xml:space="preserve">${esc(band.repeat(4))}</text></g>
-<text x="40" y="92" font-family="${F.mono}" font-size="11" letter-spacing="2.4" fill="${C.ember}">05 / CONTACT</text>
-<text x="36" y="196" font-family="${F.display}" font-size="104" letter-spacing="-2" fill="${C.bone}">LET'S BUILD<tspan font-family="${F['serif-italic']}" font-size="96" fill="${C.ember}" dx="18" letter-spacing="0">something.</tspan></text>
-<line x1="40" y1="252" x2="${W - 40}" y2="252" stroke="${C.line}"/>
-<text x="40" y="288" font-family="${F.mono}" font-size="12.5" letter-spacing="1" fill="${C.bone}">mohd.ayanasim.786@gmail.com</text>
-<text x="${W / 2}" y="288" text-anchor="middle" font-family="${F.mono}" font-size="12.5" letter-spacing="1" fill="${C.bone}">mohd-ayan-dev.vercel.app</text>
-<text x="${W - 40}" y="288" text-anchor="end" font-family="${F.mono}" font-size="11" letter-spacing="2.2" fill="${C.muted}">THANKS FOR SCROLLING</text>`;
-  return svgDoc({ w: W, h: H, fonts: ['display', 'mono', 'mono-bold', 'serif-italic'], css, body, title: "Let's build something" });
+<circle class="b1" cx="160" cy="250" r="260" fill="url(#gv)"/>
+<circle class="b2" cx="900" cy="40" r="200" fill="url(#ge)"/>
+<text x="40" y="54" font-family="${F.mono}" font-size="11" letter-spacing="2.4" fill="${C.ember}">05 / CONTACT</text>
+<text x="${W - 40}" y="54" text-anchor="end" font-family="${F.mono}" font-size="11" letter-spacing="2.2" fill="${C.muted}">THANKS FOR SCROLLING</text>
+<text x="36" y="160" font-family="${F.display}" font-size="104" letter-spacing="-2" fill="${C.bone}">LET'S BUILD<tspan font-family="${F['serif-italic']}" font-size="96" fill="${C.ember}" dx="18" letter-spacing="0">something.</tspan></text>
+<line x1="40" y1="206" x2="${W - 40}" y2="206" stroke="${C.line}"/>
+<text x="40" y="242" font-family="${F.mono}" font-size="12.5" letter-spacing="1" fill="${C.bone}">mohd.ayanasim.786@gmail.com</text>
+<text x="${W - 40}" y="242" text-anchor="end" font-family="${F.mono}" font-size="12.5" letter-spacing="1" fill="${C.bone}">mohd-ayan-dev.vercel.app</text>
+<rect x="0" y="${by}" width="${W}" height="${bh}" fill="${C.ember}"/>
+<g class="mq">${strip}</g>`;
+  return svgDoc({ w: W, h: H, fonts: ['display', 'title', 'mono', 'serif-italic'], css, body, title: "Let's build something" });
+}
+
+function button({ label, sub, icon, accent }) {
+  const w = 330, h = 76;
+  const icons2 = {
+    globe: `<circle cx="0" cy="0" r="8" fill="none" stroke="${C.ink}" stroke-width="1.7"/><ellipse cx="0" cy="0" rx="3.4" ry="8" fill="none" stroke="${C.ink}" stroke-width="1.7"/><path d="M-8 0H8" stroke="${C.ink}" stroke-width="1.7"/>`,
+    mail: `<rect x="-8.5" y="-6" width="17" height="12" rx="2.2" fill="none" stroke="${C.ink}" stroke-width="1.7"/><path d="M-7.5 -4.5 0 1 7.5 -4.5" fill="none" stroke="${C.ink}" stroke-width="1.7" stroke-linejoin="round"/>`,
+  };
+  const css = `@keyframes sh{0%{transform:translateX(-120px)}60%,100%{transform:translateX(${w + 40}px)}}.sh{animation:sh 4.5s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}.nu{animation:nudge 2.4s ease-in-out infinite}`;
+  const body = `
+<defs><linearGradient id="shg" x1="0" x2="1"><stop offset="0" stop-color="${C.bone}" stop-opacity="0"/><stop offset=".5" stop-color="${C.bone}" stop-opacity=".09"/><stop offset="1" stop-color="${C.bone}" stop-opacity="0"/></linearGradient>
+<radialGradient id="bg" cx="0" cy=".5" r="1"><stop offset="0" stop-color="${accent}" stop-opacity=".28"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient></defs>
+<rect width="${w}" height="${h}" fill="url(#bg)"/>
+<rect class="sh" x="0" y="0" width="90" height="${h}" fill="url(#shg)" transform="skewX(-20)"/>
+<g transform="translate(38 38)"><circle r="20" fill="${accent}"/>${icons2[icon]}</g>
+<text x="74" y="34" font-family="${F['mono-bold']}" font-size="12" letter-spacing="2.4" fill="${C.bone}">${esc(label)}</text>
+<text x="74" y="54" font-family="${F.mono}" font-size="12" fill="${C.muted}">${esc(sub)}</text>
+<g class="nu">${arrowNE(w - 34, 38, 11, C.bone, 1.8)}</g>`;
+  return svgDoc({ w, h, fonts: ['mono', 'mono-bold'], css, body, title: `${label}: ${sub}`, radius: 38 });
 }
 
 // ───────────────────────── run ─────────────────────────
@@ -500,3 +543,5 @@ out('assets/projects-head.svg', projectsHead());
 CFG.projects.forEach((p, i) => out(`assets/project-${p.slug}.svg`, project(p, i)));
 out('assets/pulse.svg', pulse(data));
 out('assets/footer.svg', footer());
+out('assets/btn-portfolio.svg', button({ label: 'PORTFOLIO', sub: 'mohd-ayan-dev.vercel.app', icon: 'globe', accent: C.ember }));
+out('assets/btn-email.svg', button({ label: 'EMAIL ME', sub: 'mohd.ayanasim.786@gmail.com', icon: 'mail', accent: C.violet }));
