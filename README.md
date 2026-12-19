@@ -2,9 +2,12 @@
   <img src="./assets/hero.svg" width="100%" alt="Mohd Ayan: Full-Stack Engineer. Expressive interfaces, robust APIs and AI-powered products." />
 </a>
 
+<br />
+
 <p align="center">
-  <a href="https://mohd-ayan-dev.vercel.app"><img src="https://img.shields.io/badge/PORTFOLIO-mohd--ayan--dev.vercel.app-0c0b10?style=for-the-badge&labelColor=ff4a1c&logo=vercel&logoColor=0c0b10" alt="Portfolio" /></a>
-  <a href="mailto:mohd.ayanasim.786@gmail.com"><img src="https://img.shields.io/badge/EMAIL-mohd.ayanasim.786-0c0b10?style=for-the-badge&labelColor=7c5cff&logo=gmail&logoColor=f1ece2" alt="Email" /></a>
+  <a href="https://mohd-ayan-dev.vercel.app"><img src="./assets/btn-portfolio.svg" width="300" alt="Portfolio: mohd-ayan-dev.vercel.app" /></a>
+  &nbsp;
+  <a href="mailto:mohd.ayanasim.786@gmail.com"><img src="./assets/btn-email.svg" width="300" alt="Email: mohd.ayanasim.786@gmail.com" /></a>
 </p>
 
 <br />
@@ -13,7 +16,7 @@
 
 <br /><br />
 
-<img src="./assets/stack.svg" width="100%" alt="Tech stack: JavaScript, TypeScript, React, Redux, Tailwind, GSAP, Three.js, Node.js, Express, MongoDB, Redis, Socket.IO, Pinecone, Cohere, Groq, Git, Vercel and more." />
+<img src="./assets/stack.svg" width="100%" alt="Tech stack: JavaScript, TypeScript, React, Redux, Tailwind, GSAP, Node.js, Express, MongoDB, Redis, LangChain, LangGraph, MCP, Pinecone, Cohere, Groq, Docker, AWS and more." />
 
 <br /><br />
 
@@ -39,6 +42,3 @@
   <img src="./assets/footer.svg" width="100%" alt="Let's build something. mohd.ayanasim.786@gmail.com" />
 </a>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Muhammad-Ayan-786&label=PROFILE%20VIEWS&color=ff4a1c&style=flat-square" alt="Profile views" />
-</p>
