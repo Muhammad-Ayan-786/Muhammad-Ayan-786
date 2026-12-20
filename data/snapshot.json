@@ -2,31 +2,25 @@
   "note": "Fallback data used when the live GitHub fetch fails. Captured 2026-12-20.",
   "createdAt": "2025-09-27T20:18:05Z",
   "publicRepos": 24,
-  "commits": 560,
-  "contribTotal": 476,
+  "commits": 561,
+  "contribTotal": 492,
   "lastPush": {
     "repo": "My-Portfolio",
     "date": "2026-12-14"
   },
   "languages": {
     "C": 94940,
-    "JavaScript": 2676749,
+    "JavaScript": 2686008,
     "CSS": 504471,
     "HTML": 2026272,
     "TypeScript": 96848,
+    "Python": 1819,
     "C++": 61422,
     "EJS": 16937
   },
   "days": {
-    "start": "2025-12-14",
+    "start": "2025-12-21",
     "counts": [
-      3,
-      0,
-      3,
-      3,
-      9,
-      1,
-      0,
       2,
       3,
       5,
@@ -390,8 +384,9 @@
       0,
       0,
       2,
-      1
+      1,
+      16
     ]
   },
-  "capturedAt": "2026-12-19T22:58:59.310Z"
+  "capturedAt": "2026-12-20T09:30:02.285Z"
 }
