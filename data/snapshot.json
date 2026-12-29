@@ -2,7 +2,7 @@
   "note": "Fallback data used when the live GitHub fetch fails. Captured 2026-12-20.",
   "createdAt": "2025-09-27T20:18:05Z",
   "publicRepos": 25,
-  "commits": 582,
+  "commits": 583,
   "contribTotal": 473,
   "lastPush": {
     "repo": "shattermate",
@@ -386,8 +386,9 @@
       8,
       7,
       0,
-      1
+      1,
+      0
     ]
   },
-  "capturedAt": "2026-12-28T11:44:38.715Z"
+  "capturedAt": "2026-12-29T11:13:10.232Z"
 }
